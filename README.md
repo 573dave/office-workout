@@ -15,10 +15,11 @@ A free, ad-free, single-file web application for guided office workouts. Perfect
 - **Screen Stays On**: The display stays awake while a timer runs, in browsers that support it
 - **Keyboard Shortcuts**: Navigate quickly with Space, N, P, and number keys
 - **Proper Warmup & Cooldown**: Every workout includes 2-minute warmup and cooldown routines
-- **Exercise Tutorials**: Links to professional exercise demonstrations from ACE Fitness and Mayo Clinic
+- **Demo Videos**: A short looping video for every exercise, from OPEX Fitness and Live Lean TV on YouTube
+- **Written Guides**: Links to exercise instructions from ACE Fitness and Mayo Clinic
 - **No Installation Required**: Just open the HTML file in any modern browser
-- **Works Offline**: Single-file design means it works without internet (except for external tutorial links)
-- **Privacy-First**: No tracking, no analytics, no data collection. Everything stays in your browser.
+- **Works Offline**: Single-file design means it works without internet (except for demo videos and external links)
+- **Privacy-First**: The app itself has no tracking, no analytics and no data collection, and your progress stays in your browser. Pressing "Watch demo" connects to YouTube, which may collect data.
 
 ## Quick Start
 
@@ -145,7 +146,8 @@ See [LICENSE](LICENSE) for full details.
 ## Credits
 
 - **Created by**: [573dave](https://github.com/573dave)
-- **Exercise tutorials from**: ACE Fitness, Mayo Clinic
+- **Demo videos by**: [OPEX Fitness](https://www.youtube.com/channel/UCCgDGih2kSp0A6W_0cVYuaQ), [Live Lean TV](https://www.youtube.com/channel/UCHcFIpm8rD9IrlDrw4Ted-Q)
+- **Written guides from**: ACE Fitness, Mayo Clinic
 - **Inspired by**: The need for simple, accessible office fitness solutions
 
 ## Support

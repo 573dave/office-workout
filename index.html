@@ -114,6 +114,9 @@
     .step-card.completed {
       opacity: 0.7;
     }
+    .step-card.completed:has(.video-player) {
+      opacity: 1;
+    }
     
     .step-card.completed::before {
       content: "✓";
@@ -175,6 +178,24 @@
       }
     }
     
+    .step-help {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .video-player {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      margin: 12px auto 2px;
+      border: 0;
+      border-radius: 6px;
+      background: #000;
+    }
+
     .tutorial-link {
       display: inline-block;
       padding: 4px 0;
@@ -617,8 +638,8 @@
 
   <footer>
     <p>
-      All exercise tutorials are from ad-free, reputable fitness resources including
-      ACE Fitness and Mayo Clinic.
+      Demo videos are by OPEX Fitness and Live Lean TV, and play from YouTube only when you press Watch demo.
+      Written guides are from ACE Fitness and Mayo Clinic.
       The routine includes proper warmup and cooldown periods with automatic rest breaks between exercises.
     </p>
     <p style="margin-top: 8px;">
@@ -689,6 +710,7 @@
       exercises: [
         {
           name: "Dead Bug",
+          video: "-VykQ1HD0Vw",
           cue: "On your back, lower the opposite arm and leg slowly. Keep your lower back pressed down.",
           type: "Core stability",
           seconds: 40,
@@ -696,6 +718,7 @@
         },
         {
           name: "Glute Bridge",
+          video: "ayy8owPQ61w",
           cue: "Feet flat, squeeze your glutes and lift until shoulders, hips and knees line up.",
           type: "Glutes & hamstrings",
           seconds: 40,
@@ -703,6 +726,7 @@
         },
         {
           name: "Bird Dog",
+          video: "FWjz8ozyVq8",
           cue: "On hands and knees, reach the opposite arm and leg out long. Keep your hips level.",
           type: "Core & back",
           seconds: 40,
@@ -710,6 +734,7 @@
         },
         {
           name: "Wall Sit",
+          video: "CoGaiX4P_BQ",
           cue: "Back flat on the wall, slide down until your knees are at about 90 degrees, and hold.",
           type: "Quads & isometric hold",
           seconds: 30,
@@ -722,6 +747,7 @@
       exercises: [
         {
           name: "Incline Push-Up (Desk/Wall)",
+          video: "E--Ls5QtFqI",
           cue: "Hands on a sturdy desk or wall, body in one straight line. Lower your chest with control.",
           type: "Chest, shoulders, triceps",
           seconds: 40,
@@ -729,6 +755,7 @@
         },
         {
           name: "Chair Dips",
+          video: "yvAzWxRsnqU",
           cue: "Use a sturdy chair without wheels. Keep your back close to the seat and shoulders down.",
           type: "Triceps",
           seconds: 30,
@@ -736,6 +763,7 @@
         },
         {
           name: "Plank",
+          video: "ao5nY7lb088",
           cue: "Elbows under shoulders, body straight from head to heels. Keep breathing.",
           type: "Core",
           seconds: 30,
@@ -743,6 +771,7 @@
         },
         {
           name: "Bodyweight Good Morning",
+          video: "A0z3U8Ooaig",
           cue: "Soft knees, push your hips back and tip forward with a flat back, then stand tall.",
           type: "Posture, hamstrings, lower back",
           seconds: 40,
@@ -755,6 +784,7 @@
       exercises: [
         {
           name: "Bodyweight Squat",
+          video: "iiKn5FiVUjI",
           cue: "Sit back and down with your chest up. Keep your knees in line with your toes.",
           type: "Quads, glutes",
           seconds: 45,
@@ -762,6 +792,7 @@
         },
         {
           name: "Reverse Lunge",
+          video: "riVwQa0N-SU",
           cue: "Step back, lower until both knees are bent, then push through the front foot. Alternate legs.",
           type: "Glutes, hamstrings, balance",
           seconds: 45,
@@ -769,6 +800,7 @@
         },
         {
           name: "Step-Ups",
+          video: "RRuWVDefORg",
           cue: "Use a stair or sturdy step. Place your whole foot on it and alternate the leading leg.",
           type: "Legs & glutes",
           seconds: 45,
@@ -776,6 +808,7 @@
         },
         {
           name: "Standing Calf Raises",
+          video: "LnWEIjIls-M",
           cue: "Lightly hold a wall, rise onto your toes, pause, then lower slowly.",
           type: "Calves",
           seconds: 40,
@@ -788,6 +821,7 @@
       exercises: [
         {
           name: "Step-Ups (Fast but controlled)",
+          video: "RRuWVDefORg",
           cue: "Use a stair or sturdy step. Move briskly, but land your whole foot every time.",
           type: "Low-impact cardio",
           seconds: 45,
@@ -795,6 +829,7 @@
         },
         {
           name: "Incline Mountain Climbers",
+          video: "AJsk1SP1q4w",
           cue: "Hands on a sturdy desk, body straight. Drive one knee at a time toward your chest.",
           type: "Cardio & core",
           seconds: 40,
@@ -802,6 +837,7 @@
         },
         {
           name: "Dead Bug",
+          video: "-VykQ1HD0Vw",
           cue: "On your back, lower the opposite arm and leg slowly. Keep your lower back pressed down.",
           type: "Core stability",
           seconds: 40,
@@ -809,6 +845,7 @@
         },
         {
           name: "Side Plank (each side)",
+          video: "Zu4so2D2atM",
           cue: "Prop yourself on one forearm and lift your hips. Bend your knees to make it easier. Switch sides at the beep.",
           type: "Obliques & hip stability",
           seconds: 60, // 30 per side
@@ -822,6 +859,7 @@
       exercises: [
         {
           name: "Bodyweight Squat",
+          video: "iiKn5FiVUjI",
           cue: "Sit back and down with your chest up. Keep your knees in line with your toes.",
           type: "Quads, glutes",
           seconds: 45,
@@ -829,6 +867,7 @@
         },
         {
           name: "Glute Bridge",
+          video: "ayy8owPQ61w",
           cue: "Feet flat, squeeze your glutes and lift until shoulders, hips and knees line up.",
           type: "Glutes & hamstrings",
           seconds: 40,
@@ -836,6 +875,7 @@
         },
         {
           name: "Bodyweight Good Morning",
+          video: "A0z3U8Ooaig",
           cue: "Soft knees, push your hips back and tip forward with a flat back, then stand tall.",
           type: "Posterior chain",
           seconds: 40,
@@ -843,6 +883,7 @@
         },
         {
           name: "Plank",
+          video: "ao5nY7lb088",
           cue: "Elbows under shoulders, body straight from head to heels. Keep breathing.",
           type: "Core",
           seconds: 30,
@@ -850,6 +891,7 @@
         },
         {
           name: "Side Plank (each side)",
+          video: "Zu4so2D2atM",
           cue: "Prop yourself on one forearm and lift your hips. Bend your knees to make it easier. Switch sides at the beep.",
           type: "Obliques",
           seconds: 60, // 30 per side
@@ -1240,6 +1282,8 @@
     const sequence = currentSequence();
     if (!isIndexWithin(stepIndex, sequence.length)) return;
     resetTimer();
+    const openCard = document.querySelector('.video-player')?.closest('.step-card');
+    if (openCard && openCard.dataset.step !== sequence[stepIndex].id) closeVideo();
     updateState({ currentStep: stepIndex });
     highlightCurrentStep(sequence[stepIndex].id);
     renderSummary();
@@ -1289,6 +1333,60 @@
   }
 
   // =============================================================================
+  // DEMO VIDEOS
+  // =============================================================================
+  const SHOW_VIDEO_LABEL = 'Watch demo';
+  const HIDE_VIDEO_LABEL = 'Hide demo';
+
+  // YouTube refuses to play inside a page opened as a local file, so link to it there.
+  function createVideoControl(step) {
+    if (!location.protocol.startsWith('http')) {
+      return createExternalLink(`https://www.youtube.com/watch?v=${step.data.video}`, 'Watch demo (opens in new tab)');
+    }
+    const button = createButton('video-btn', SHOW_VIDEO_LABEL, `${step.id}-name`, () => toggleVideo(step));
+    button.setAttribute('aria-expanded', 'false');
+    return button;
+  }
+
+  // The player is only created on request, so nothing loads from YouTube before that.
+  function createVideoPlayer(step) {
+    const params = new URLSearchParams({
+      autoplay: 1, mute: 1, loop: 1, playlist: step.data.video, playsinline: 1, rel: 0
+    });
+    const frame = createElement('iframe', 'video-player');
+    frame.title = `${step.data.name} demo video`;
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = `https://www.youtube-nocookie.com/embed/${step.data.video}?${params}`;
+    return frame;
+  }
+
+  function toggleVideo(step) {
+    const card = findCard(step.id);
+    const isOpen = Boolean(card.querySelector('.video-player'));
+    closeVideo();
+    if (isOpen) return;
+    const button = card.querySelector('.video-btn');
+    button.textContent = HIDE_VIDEO_LABEL;
+    button.setAttribute('aria-expanded', 'true');
+    const player = createVideoPlayer(step);
+    card.append(player);
+    player.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function closeVideo() {
+    const player = document.querySelector('.video-player');
+    if (!player) return;
+    const button = player.closest('.step-card').querySelector('.video-btn');
+    button.textContent = SHOW_VIDEO_LABEL;
+    button.setAttribute('aria-expanded', 'false');
+    // Removing a focused player would drop keyboard focus, so hand it to the button first.
+    if (document.activeElement === player) button.focus({ preventScroll: true });
+    player.remove();
+  }
+
+  // =============================================================================
   // UI RENDERING
   // =============================================================================
   function createElement(tag, className, text) {
@@ -1314,14 +1412,19 @@
       list.append(...step.data.instructions.map(text => createElement('li', '', text)));
       details.append(list);
     }
-    if (step.data.link) {
-      const link = createElement('a', 'tutorial-link', 'How to do it (opens in new tab)');
-      link.href = step.data.link;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      details.append(link);
-    }
+    const help = createElement('div', 'step-help');
+    if (step.data.video) help.append(createVideoControl(step));
+    if (step.data.link) help.append(createExternalLink(step.data.link, 'Written guide (opens in new tab)'));
+    if (help.children.length) details.append(help);
     return details;
+  }
+
+  function createExternalLink(href, text) {
+    const link = createElement('a', 'tutorial-link', text);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    return link;
   }
 
   function createStepControls(step, index, headingId) {
