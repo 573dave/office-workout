@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>5-Day Office Workout (15–30 Minutes)</title>
+  <title>5-Day Office Workout (10 Minutes a Day)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="A free, ad-free 5-day office workout guide with step-by-step routines, built-in timers, and automatic progress tracking. Perfect for desk workers looking to stay active during work hours." />
   <meta name="author" content="573dave" />
@@ -71,6 +71,9 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
     
     /* Step card styles for linear progression */
@@ -80,7 +83,7 @@
       background: #020617;
       border: 1px solid #1f2937;
       position: relative;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease;
     }
     
     .step-card.warmup {
@@ -140,11 +143,12 @@
     
     .step-number {
       font-size: 0.75rem;
-      color: #6b7280;
+      color: #9ca3af;
       margin-bottom: 4px;
     }
     
     .step-header {
+      margin-top: 0;
       font-size: 0.95rem;
       font-weight: 600;
       color: #e5e7eb;
@@ -171,24 +175,35 @@
       }
     }
     
-    .links {
+    .tutorial-link {
+      display: inline-block;
+      padding: 4px 0;
       font-size: 0.8rem;
-    }
-    .links a {
       color: #38bdf8;
       text-decoration: none;
     }
-    .links a:hover {
+    .tutorial-link:hover {
       text-decoration: underline;
     }
 
     .timer-section {
       display: flex;
+      flex: none;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
       font-size: 0.85rem;
     }
     
+    .step-card.current .timer-display {
+      font-size: 1.75rem;
+    }
+
+    .side-cue {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
     .timer-display {
       min-width: 68px;
       text-align: center;
@@ -198,6 +213,7 @@
       background: #020617;
       border: 1px solid #374151;
       font-size: 1rem;
+      font-variant-numeric: tabular-nums;
       position: relative;
       overflow: hidden;
     }
@@ -208,9 +224,10 @@
       bottom: 0;
       left: 0;
       height: 2px;
-      width: var(--timer-progress, 0%);
+      width: 100%;
       background: #22c55e;
-      transition: width 1s linear;
+      transform: scaleX(var(--timer-progress, 0));
+      transform-origin: left;
     }
 
     .timer-display.running {
@@ -235,32 +252,6 @@
       }
     }
 
-    /* Circular progress ring */
-    .timer-progress-ring {
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      width: calc(100% + 4px);
-      height: calc(100% + 4px);
-      border-radius: 4px;
-      pointer-events: none;
-    }
-
-    .timer-progress-ring svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .timer-progress-ring circle {
-      fill: none;
-      stroke: #22c55e;
-      stroke-width: 2;
-      stroke-dasharray: 300;
-      stroke-dashoffset: 300;
-      transform-origin: center;
-      transition: stroke-dashoffset 0.3s linear;
-    }
-    
     button {
       padding: 6px 12px;
       border-radius: 4px;
@@ -269,37 +260,29 @@
       color: #e5e7eb;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.2s, box-shadow 0.2s;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
     button:hover {
       background: #1f2937;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-      transform: translateY(-1px);
     }
     button:active {
-      transform: scale(0.98) translateY(0);
+      transform: scale(0.98);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
-    button:focus {
+    :focus-visible,
+    .toggle-switch input:focus-visible + .toggle-slider {
       outline: 2px solid #3b82f6;
       outline-offset: 2px;
     }
-    button.primary {
+    /* Only the current step gets the strong button color */
+    .step-card.current .start-btn {
       background: #1d4ed8;
       border-color: #1d4ed8;
     }
-    button.primary:hover {
+    .step-card.current .start-btn:hover {
       background: #1e40af;
-      box-shadow: 0 3px 6px rgba(29, 78, 216, 0.3);
-    }
-    button.skip {
-      background: #dc2626;
-      border-color: #dc2626;
-    }
-    button.skip:hover {
-      background: #b91c1c;
-      box-shadow: 0 3px 6px rgba(220, 38, 38, 0.3);
     }
 
     @media (max-width: 700px) {
@@ -319,22 +302,23 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      margin-left: auto;
     }
-    .mute-btn.muted {
+    .mute-btn[aria-pressed="true"] {
       opacity: 0.5;
     }
     
     footer {
       margin-top: 24px;
       font-size: 0.8rem;
-      color: #6b7280;
+      color: #9ca3af;
       border-top: 1px solid #1f2937;
       padding-top: 12px;
     }
     
     .day-title {
       font-weight: 600;
-      margin-bottom: 12px;
+      margin: 0 0 12px;
       font-size: 1.1rem;
     }
     
@@ -356,7 +340,9 @@
     .progress-fill {
       height: 100%;
       background: #22c55e;
-      transition: width 0.3s ease;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
     }
     .progress-text {
       font-size: 0.85rem;
@@ -381,6 +367,7 @@
     
     .toggle-switch {
       position: relative;
+      flex: none;
       width: 44px;
       height: 24px;
     }
@@ -447,6 +434,16 @@
       color: #9ca3af;
       margin: 6px 0;
       line-height: 1.5;
+    }
+    ul.instructions-text {
+      padding-left: 18px;
+    }
+
+    .auto-advance-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
     }
 
     /* Workout summary section */
@@ -528,17 +525,27 @@
       }
     }
 
-    /* Progress bar milestone pulse */
-    .progress-fill.milestone-reached {
-      animation: milestonePulse 0.5s ease;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    @keyframes milestonePulse {
-      0%, 100% {
-        box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+    @media (prefers-reduced-motion: reduce) {
+      .step-card.completed::before,
+      .timer-display.finished,
+      .milestone-celebration {
+        animation: none;
       }
-      50% {
-        box-shadow: 0 0 20px rgba(34, 197, 94, 0.8);
+      .progress-fill,
+      .toggle-slider:before {
+        transition: none;
+      }
+      button:active {
+        transform: none;
       }
     }
   </style>
@@ -547,7 +554,7 @@
 <header>
   <h1>5-Day Office Workout</h1>
   <div class="subtitle">
-    15–30 minutes • Step-by-step routine with warmup, exercises, rests & cooldown
+    8–10 minutes a day • Warmup, exercises, rests &amp; cooldown, all timed for you
     <br>
     <span style="font-size: 0.85rem; opacity: 0.8;">Created by <a href="https://github.com/573dave" target="_blank" rel="noopener" style="color: #60a5fa; text-decoration: none;">573dave</a></span>
   </div>
@@ -556,40 +563,49 @@
 <main>
   <div class="controls">
     <label for="daySelect">Choose day:</label>
-    <select id="daySelect" aria-label="Select workout day">
-      <option value="0">Day 1 – Core & Glutes</option>
-      <option value="1">Day 2 – Upper Body & Posture</option>
-      <option value="2">Day 3 – Legs & Balance</option>
-      <option value="3">Day 4 – Cardio & Core</option>
+    <select id="daySelect">
+      <option value="0">Day 1 – Core &amp; Glutes</option>
+      <option value="1">Day 2 – Upper Body &amp; Posture</option>
+      <option value="2">Day 3 – Legs &amp; Balance</option>
+      <option value="3">Day 4 – Cardio &amp; Core</option>
       <option value="4">Day 5 – Mixed Strength</option>
     </select>
   </div>
 
   <div class="auto-advance-section">
-    <label class="toggle-switch">
-      <input type="checkbox" id="autoAdvanceToggle" checked>
-      <span class="toggle-slider"></span>
+    <label class="auto-advance-label">
+      <span class="toggle-switch">
+        <input type="checkbox" id="autoAdvanceToggle" checked>
+        <span class="toggle-slider"></span>
+      </span>
+      <span>Hands-free: start the next step when a timer ends</span>
     </label>
-    <span>Auto-advance to next exercise when timer completes</span>
-    <button id="muteBtn" class="mute-btn" title="Toggle sound" aria-label="Toggle timer sound">
-      <span id="muteIcon">🔊</span>
+    <button type="button" id="muteBtn" class="mute-btn" title="Mute sound" aria-label="Mute sound" aria-pressed="false">
+      <span id="muteIcon" aria-hidden="true">🔊</span>
     </button>
   </div>
 
-  <div id="workoutSummary" class="workout-summary"></div>
+  <div class="workout-summary">
+    <div>
+      <strong>Total time:</strong> <span id="summaryTime"></span> |
+      <strong>Steps:</strong> <span id="summarySteps"></span>
+    </div>
+    <div id="nextPreview" class="next-preview"></div>
+  </div>
 
   <div id="progressSection" class="progress-section">
     <div class="progress-text">
       <span id="progressText">Progress: 0/0 steps completed</span>
-      <button id="resetProgressBtn" class="reset-progress-btn" aria-label="Reset all progress">Reset Progress</button>
+      <button type="button" id="resetProgressBtn">Reset Progress</button>
     </div>
     <div class="progress-bar">
-      <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      <div id="progressFill" class="progress-fill"></div>
     </div>
   </div>
 
-  <div id="dayTitle" class="day-title"></div>
-  <div id="workoutList" class="workout-list"></div>
+  <h2 id="dayTitle" class="day-title"></h2>
+  <ol id="workoutList" class="workout-list" role="list"></ol>
+  <div id="announcer" class="visually-hidden" role="status"></div>
 
   <div class="shortcuts-hint">
     <strong>Keyboard shortcuts:</strong> 
@@ -602,7 +618,7 @@
   <footer>
     <p>
       All exercise tutorials are from ad-free, reputable fitness resources including
-      ACE Fitness, NHS Live Well, and Mayo Clinic.
+      ACE Fitness and Mayo Clinic.
       The routine includes proper warmup and cooldown periods with automatic rest breaks between exercises.
     </p>
     <p style="margin-top: 8px;">
@@ -623,10 +639,10 @@
    *
    * A single-file web application for guided office workouts with:
    * - 5 different daily workout routines
-   * - Built-in timers with audio notifications
+   * - Built-in timers with audio notifications, screen kept on while running
    * - Progress tracking with localStorage persistence
    * - Keyboard shortcuts for easy navigation
-   * - Auto-advance between exercises
+   * - Hands-free auto-advance: the next timer starts by itself
    *
    * Created by: 573dave
    * License: MIT
@@ -643,12 +659,12 @@
     type: "Prepare your body",
     seconds: 120,
     instructions: [
-      "• Arm circles: 20 seconds forward, 20 seconds backward",
-      "• Neck rolls: Gently roll head in circles, 10 each direction",
-      "• Shoulder shrugs: 15 reps, hold for 2 seconds at top",
-      "• Torso twists: Stand and twist left/right, 20 reps total",
-      "• Marching in place: 30 seconds, bring knees up",
-      "• Wrist circles: 10 each direction, both hands"
+      "Arm circles: 20 seconds forward, 20 seconds backward",
+      "Neck rolls: Gently roll head in circles, 10 each direction",
+      "Shoulder shrugs: 15 reps, hold for 2 seconds at top",
+      "Torso twists: Stand and twist left/right, 20 reps total",
+      "Marching in place: 30 seconds, bring knees up",
+      "Wrist circles: 10 each direction, both hands"
     ]
   };
   
@@ -657,12 +673,12 @@
     type: "Recovery and flexibility",
     seconds: 120,
     instructions: [
-      "• Deep breathing: 4 counts in, 6 counts out (30 seconds)",
-      "• Seated forward fold: Reach for toes, hold 30 seconds",
-      "• Seated spinal twist: Hold each side for 20 seconds",
-      "• Chest doorway stretch: 30 seconds each arm",
-      "• Neck side stretch: Hold each side for 15 seconds",
-      "• Final relaxation: Close eyes, breathe normally"
+      "Deep breathing: 4 counts in, 6 counts out (30 seconds)",
+      "Seated forward fold: Reach for toes, hold 30 seconds",
+      "Seated spinal twist: Hold each side for 20 seconds",
+      "Chest doorway stretch: 30 seconds each arm",
+      "Neck side stretch: Hold each side for 15 seconds",
+      "Final relaxation: Close eyes, breathe normally"
     ]
   };
 
@@ -673,27 +689,31 @@
       exercises: [
         {
           name: "Dead Bug",
+          cue: "On your back, lower the opposite arm and leg slowly. Keep your lower back pressed down.",
           type: "Core stability",
           seconds: 40,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/232/dead-bug/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/147/supine-dead-bug/"
         },
         {
           name: "Glute Bridge",
+          cue: "Feet flat, squeeze your glutes and lift until shoulders, hips and knees line up.",
           type: "Glutes & hamstrings",
           seconds: 40,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/"
         },
         {
           name: "Bird Dog",
+          cue: "On hands and knees, reach the opposite arm and leg out long. Keep your hips level.",
           type: "Core & back",
           seconds: 40,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/"
         },
         {
           name: "Wall Sit",
+          cue: "Back flat on the wall, slide down until your knees are at about 90 degrees, and hold.",
           type: "Quads & isometric hold",
           seconds: 30,
-          link: "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/how-to-do-a-wall-sit/"
+          link: "https://www.acefitness.org/resources/everyone/blog/5324/how-to-be-more-active-during-your-workday/"
         }
       ]
     },
@@ -702,27 +722,31 @@
       exercises: [
         {
           name: "Incline Push-Up (Desk/Wall)",
+          cue: "Hands on a sturdy desk or wall, body in one straight line. Lower your chest with control.",
           type: "Chest, shoulders, triceps",
           seconds: 40,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
         },
         {
           name: "Chair Dips",
+          cue: "Use a sturdy chair without wheels. Keep your back close to the seat and shoulders down.",
           type: "Triceps",
           seconds: 30,
-          link: "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/tricep-dips/"
+          link: "https://www.acefitness.org/resources/everyone/blog/5699/build-your-triceps-workout/"
         },
         {
           name: "Plank",
+          cue: "Elbows under shoulders, body straight from head to heels. Keep breathing.",
           type: "Core",
           seconds: 30,
-          link: "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/plank-exercise/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/"
         },
         {
           name: "Bodyweight Good Morning",
+          cue: "Soft knees, push your hips back and tip forward with a flat back, then stand tall.",
           type: "Posture, hamstrings, lower back",
           seconds: 40,
-          link: "https://www.acefitness.org/resources/pros/expert-articles/5599/good-mornings-are-a-good-way-to-activate-the-posterior-chain/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/33/hip-hinge/"
         }
       ]
     },
@@ -731,27 +755,31 @@
       exercises: [
         {
           name: "Bodyweight Squat",
+          cue: "Sit back and down with your chest up. Keep your knees in line with your toes.",
           type: "Quads, glutes",
           seconds: 45,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
         },
         {
           name: "Reverse Lunge",
+          cue: "Step back, lower until both knees are bent, then push through the front foot. Alternate legs.",
           type: "Glutes, hamstrings, balance",
           seconds: 45,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/94/reverse-lunge-with-knee-lift/"
+          link: "https://www.acefitness.org/resources/everyone/blog/6971/5-lunge-variations-for-leaner-legs/"
         },
         {
           name: "Step-Ups",
+          cue: "Use a stair or sturdy step. Place your whole foot on it and alternate the leading leg.",
           type: "Legs & glutes",
           seconds: 45,
           link: "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/step-up/vid-20084661"
         },
         {
           name: "Standing Calf Raises",
+          cue: "Lightly hold a wall, rise onto your toes, pause, then lower slowly.",
           type: "Calves",
           seconds: 40,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/50/standing-calf-raises/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/"
         }
       ]
     },
@@ -760,27 +788,32 @@
       exercises: [
         {
           name: "Step-Ups (Fast but controlled)",
+          cue: "Use a stair or sturdy step. Move briskly, but land your whole foot every time.",
           type: "Low-impact cardio",
           seconds: 45,
           link: "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/step-up/vid-20084661"
         },
         {
           name: "Incline Mountain Climbers",
+          cue: "Hands on a sturdy desk, body straight. Drive one knee at a time toward your chest.",
           type: "Cardio & core",
           seconds: 40,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/258/mountain-climbers/"
         },
         {
           name: "Dead Bug",
+          cue: "On your back, lower the opposite arm and leg slowly. Keep your lower back pressed down.",
           type: "Core stability",
           seconds: 40,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/232/dead-bug/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/147/supine-dead-bug/"
         },
         {
           name: "Side Plank (each side)",
+          cue: "Prop yourself on one forearm and lift your hips. Bend your knees to make it easier. Switch sides at the beep.",
           type: "Obliques & hip stability",
-          seconds: 30,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/92/side-plank/"
+          seconds: 60, // 30 per side
+          perSide: true,
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
         }
       ]
     },
@@ -789,33 +822,39 @@
       exercises: [
         {
           name: "Bodyweight Squat",
+          cue: "Sit back and down with your chest up. Keep your knees in line with your toes.",
           type: "Quads, glutes",
           seconds: 45,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
         },
         {
           name: "Glute Bridge",
+          cue: "Feet flat, squeeze your glutes and lift until shoulders, hips and knees line up.",
           type: "Glutes & hamstrings",
           seconds: 40,
           link: "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/"
         },
         {
           name: "Bodyweight Good Morning",
+          cue: "Soft knees, push your hips back and tip forward with a flat back, then stand tall.",
           type: "Posterior chain",
           seconds: 40,
-          link: "https://www.acefitness.org/resources/pros/expert-articles/5599/good-mornings-are-a-good-way-to-activate-the-posterior-chain/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/33/hip-hinge/"
         },
         {
           name: "Plank",
+          cue: "Elbows under shoulders, body straight from head to heels. Keep breathing.",
           type: "Core",
           seconds: 30,
-          link: "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/plank-exercise/"
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/"
         },
         {
           name: "Side Plank (each side)",
+          cue: "Prop yourself on one forearm and lift your hips. Bend your knees to make it easier. Switch sides at the beep.",
           type: "Obliques",
-          seconds: 30,
-          link: "https://www.acefitness.org/resources/everyone/exercise-library/92/side-plank/"
+          seconds: 60, // 30 per side
+          perSide: true,
+          link: "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
         }
       ]
     }
@@ -825,27 +864,46 @@
   // STATE MANAGEMENT
   // =============================================================================
   const STORAGE_KEY = 'officeWorkoutLinearState';
-  let appState = {
+  const DEFAULT_STATE = {
     selectedDay: 0,
     completedSteps: {}, // Format: { "day0-step0": true }
     autoAdvance: true,
     currentStep: 0,
     muted: false
   };
+  let appState = { ...DEFAULT_STATE };
+
+  function isIndexWithin(value, length) {
+    return Number.isInteger(value) && value >= 0 && value < length;
+  }
+
+  // Saved data may be corrupt or come from an older version, so check every field.
+  function sanitizeState(saved) {
+    if (!saved || typeof saved !== 'object') return { ...DEFAULT_STATE };
+    const selectedDay = isIndexWithin(saved.selectedDay, PLAN.length) ? saved.selectedDay : 0;
+    const stepCount = buildWorkoutSequence(selectedDay).length;
+    const hasCompletedSteps = saved.completedSteps
+      && typeof saved.completedSteps === 'object'
+      && !Array.isArray(saved.completedSteps);
+    return {
+      selectedDay,
+      completedSteps: hasCompletedSteps ? { ...saved.completedSteps } : {},
+      autoAdvance: saved.autoAdvance !== false,
+      currentStep: isIndexWithin(saved.currentStep, stepCount) ? saved.currentStep : 0,
+      muted: saved.muted === true
+    };
+  }
 
   function loadState() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        appState = { ...appState, ...parsed };
-      }
+      appState = sanitizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));
     } catch (e) {
       console.error('Failed to load saved state:', e);
     }
   }
 
-  function saveState() {
+  function updateState(changes) {
+    appState = { ...appState, ...changes };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
     } catch (e) {
@@ -854,545 +912,515 @@
   }
 
   // =============================================================================
-  // TIMER ENGINE
+  // SOUND, SCREEN WAKE LOCK & ANNOUNCEMENTS
   // =============================================================================
-  let currentTimer = { remaining: 0, running: false, intervalId: null };
-  
-  // Simple audio beep
-  function playBeep() {
-    if (appState.muted) return;
+  const BEEP_FINISH_HZ = 880;
+  const BEEP_SWITCH_HZ = 587;
+  let audioContext = null;
+  let wakeLock = null;
+
+  // Browsers only allow sound after a user gesture, so this runs when Start is pressed.
+  function unlockAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.value = 880;
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      const now = ctx.currentTime;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.2, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-
-      osc.start(now);
-      osc.stop(now + 0.45);
-
-      setTimeout(() => ctx.close(), 600);
+      audioContext = audioContext || new AudioCtx();
+      if (audioContext.state !== 'running') {
+        audioContext.resume().catch(e => console.warn('Sound unavailable:', e));
+      }
     } catch (e) {
-      // Fail silently
+      console.warn('Sound unavailable:', e);
     }
   }
 
-  function formatTime(sec) {
-    const s = Math.max(0, Math.round(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${m}:${r.toString().padStart(2, "0")}`;
+  function playBeep(frequency) {
+    if (appState.muted || !audioContext) return;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = frequency;
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    const now = audioContext.currentTime;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.2, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+    osc.start(now);
+    osc.stop(now + 0.45);
+  }
+
+  // Keep the screen on while a timer runs. Optional: unsupported or refused is fine.
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator) || wakeLock || document.hidden) return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!timer.running || wakeLock) {
+        await lock.release();
+        return;
+      }
+      wakeLock = lock;
+      lock.addEventListener('release', () => {
+        if (wakeLock === lock) wakeLock = null;
+      });
+    } catch (e) {
+      console.warn('Could not keep the screen on:', e);
+    }
+  }
+
+  function releaseWakeLock() {
+    if (!wakeLock) return;
+    const lock = wakeLock;
+    wakeLock = null;
+    lock.release().catch(e => console.warn('Could not release the screen lock:', e));
+  }
+
+  function announce(message) {
+    document.getElementById('announcer').textContent = message;
   }
 
   // =============================================================================
   // WORKOUT SEQUENCING
   // =============================================================================
+  const REST = { name: 'Rest', type: 'Catch your breath', seconds: 30 };
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
 
   /**
-   * Builds a complete workout sequence for a given day, including:
-   * - Warmup (2 min)
-   * - Exercise → Rest → Exercise → Rest → ... pattern
-   * - Cooldown (2 min)
+   * Builds a complete workout sequence for a given day:
+   * Warmup → Exercise → Rest → ... → Exercise → Cooldown
    */
   function buildWorkoutSequence(dayIndex) {
-    const day = PLAN[dayIndex];
-    const sequence = [];
-    let stepIndex = 0;
-    
-    // Add warmup
-    sequence.push({
-      id: `day${dayIndex}-step${stepIndex++}`,
-      type: 'warmup',
-      data: WARMUP
+    const exercises = PLAN[dayIndex].exercises.flatMap((exercise, idx) => {
+      const step = { type: 'exercise', data: exercise };
+      return idx === 0 ? [step] : [{ type: 'rest', data: REST }, step];
     });
-    
-    // Add exercises with rest periods
-    day.exercises.forEach((exercise, idx) => {
-      sequence.push({
-        id: `day${dayIndex}-step${stepIndex++}`,
-        type: 'exercise',
-        data: exercise
-      });
-      
-      // Add rest after each exercise except the last
-      if (idx < day.exercises.length - 1) {
-        sequence.push({
-          id: `day${dayIndex}-step${stepIndex++}`,
-          type: 'rest',
-          data: {
-            name: "Rest",
-            type: "Catch your breath",
-            seconds: 30
-          }
-        });
-      }
-    });
-    
-    // Add cooldown
-    sequence.push({
-      id: `day${dayIndex}-step${stepIndex++}`,
-      type: 'cooldown',
-      data: COOLDOWN
-    });
-    
-    return sequence;
+    return [
+      { type: 'warmup', data: WARMUP },
+      ...exercises,
+      { type: 'cooldown', data: COOLDOWN }
+    ].map((step, idx) => ({ ...step, id: `day${dayIndex}-step${idx}` }));
+  }
+
+  function currentSequence() {
+    return buildWorkoutSequence(appState.selectedDay);
+  }
+
+  function findCard(stepId) {
+    return document.querySelector(`.step-card[data-step="${stepId}"]`);
   }
 
   // =============================================================================
-  // PROGRESS TRACKING
+  // PROGRESS & SUMMARY
   // =============================================================================
-  let lastMilestone = 0;
+  const MILESTONE_SIZE = 25;
 
-  function updateProgress() {
-    const sequence = buildWorkoutSequence(appState.selectedDay);
+  function progressPercent() {
+    const sequence = currentSequence();
     const completed = sequence.filter(step => appState.completedSteps[step.id]).length;
+    return (completed / sequence.length) * 100;
+  }
 
-    const progressText = document.getElementById('progressText');
-    const progressFill = document.getElementById('progressFill');
+  function renderProgress() {
+    const sequence = currentSequence();
+    const completed = sequence.filter(step => appState.completedSteps[step.id]).length;
+    document.getElementById('progressText').textContent =
+      `Progress: ${completed}/${sequence.length} steps completed`;
+    document.getElementById('progressFill').style.transform = `scaleX(${progressPercent() / 100})`;
+  }
 
-    progressText.textContent = `Progress: ${completed}/${sequence.length} steps completed`;
-    const percentage = (completed / sequence.length) * 100;
-    progressFill.style.width = `${percentage}%`;
+  function renderSummary() {
+    const sequence = currentSequence();
+    const totalSeconds = sequence.reduce((sum, step) => sum + step.data.seconds, 0);
+    const nextStep = sequence[appState.currentStep + 1];
+    const isDone = sequence.every(step => appState.completedSteps[step.id]);
 
-    // Check for milestone celebrations
-    const currentMilestone = Math.floor(percentage / 25) * 25;
-    if (currentMilestone > lastMilestone && currentMilestone > 0) {
-      lastMilestone = currentMilestone;
-      if (currentMilestone === 100) {
-        celebrateCompletion();
-      } else {
-        celebrateMilestone(currentMilestone);
-      }
-    }
+    document.getElementById('summaryTime').textContent = `~${Math.round(totalSeconds / 60)} minutes`;
+    document.getElementById('summarySteps').textContent = sequence.length;
+    document.getElementById('nextPreview').textContent = isDone
+      ? 'All done! 🎉'
+      : nextStep ? `Next up: ${nextStep.data.name}` : 'Last step';
   }
 
   // =============================================================================
-  // CELEBRATION FUNCTIONS
+  // CELEBRATIONS
   // =============================================================================
-  function celebrateMilestone(percentage) {
-    // Pulse the progress bar
-    const progressFill = document.getElementById('progressFill');
-    progressFill.classList.add('milestone-reached');
-    setTimeout(() => progressFill.classList.remove('milestone-reached'), 500);
+  const CONFETTI_COLORS = ['#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
+  const CONFETTI_COUNT = 50;
 
-    // Show milestone message
-    const message = document.createElement('div');
-    message.className = 'milestone-celebration';
-    message.textContent = `${percentage}% Complete! 🎯`;
-    document.body.appendChild(message);
-
-    setTimeout(() => message.remove(), 2000);
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  function celebrateCompletion() {
-    // Show completion message
+  // Only called when a step is newly completed, so reloading never replays one.
+  function celebrateIfMilestone(percentBefore) {
+    const reached = Math.floor(progressPercent() / MILESTONE_SIZE);
+    if (reached <= Math.floor(percentBefore / MILESTONE_SIZE)) return;
+    if (reached * MILESTONE_SIZE < 100) {
+      showCelebration(`${reached * MILESTONE_SIZE}% Complete! 🎯`, 2000);
+      return;
+    }
+    showCelebration('🎉 Workout Complete! 🎉', 3000);
+    if (prefersReducedMotion()) return;
+    for (let i = 0; i < CONFETTI_COUNT; i++) {
+      setTimeout(createConfetti, i * 30);
+    }
+  }
+
+  function showCelebration(text, durationMs) {
+    document.querySelectorAll('.milestone-celebration').forEach(el => el.remove());
     const message = document.createElement('div');
     message.className = 'milestone-celebration';
-    message.textContent = '🎉 Workout Complete! 🎉';
+    message.textContent = text;
     document.body.appendChild(message);
-
-    // Create confetti
-    for (let i = 0; i < 50; i++) {
-      setTimeout(() => createConfetti(), i * 30);
-    }
-
-    setTimeout(() => message.remove(), 3000);
+    setTimeout(() => message.remove(), durationMs);
   }
 
   function createConfetti() {
+    const size = `${Math.random() * 10 + 5}px`;
     const confetti = document.createElement('div');
     confetti.className = 'confetti';
-
-    const colors = ['#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
-    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-    confetti.style.left = Math.random() * 100 + '%';
-    confetti.style.top = '-10px';
-    confetti.style.width = Math.random() * 10 + 5 + 'px';
-    confetti.style.height = confetti.style.width;
-
+    Object.assign(confetti.style, {
+      background: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      left: `${Math.random() * 100}%`,
+      top: '-10px',
+      width: size,
+      height: size
+    });
     document.body.appendChild(confetti);
     setTimeout(() => confetti.remove(), 3000);
   }
 
   // =============================================================================
-  // WORKOUT SUMMARY
+  // TIMER ENGINE
   // =============================================================================
-  function updateWorkoutSummary() {
-    const sequence = buildWorkoutSequence(appState.selectedDay);
-    const totalSeconds = sequence.reduce((sum, step) => sum + step.data.seconds, 0);
-    const totalMinutes = Math.ceil(totalSeconds / 60);
+  const TICK_MS = 200;
+  const ADVANCE_DELAY_MS = 1000;
+  const PAGE_TITLE = document.title;
+  const IDLE_TIMER = { step: null, remaining: 0, endsAt: 0, running: false, hasSwitched: false };
 
-    // Find next incomplete step
-    let nextStep = null;
-    for (let i = appState.currentStep; i < sequence.length; i++) {
-      if (!appState.completedSteps[sequence[i].id]) {
-        nextStep = sequence[i];
-        break;
-      }
-    }
+  let timer = IDLE_TIMER;
+  let tickId = null;
+  let advanceId = null;
 
-    const summary = document.getElementById('workoutSummary');
-    summary.innerHTML = `
-      <div>
-        <strong>Total time:</strong> ~${totalMinutes} minutes |
-        <strong>Steps:</strong> ${sequence.length}
-      </div>
-      ${nextStep ? `<div class="next-preview">Next up: ${nextStep.data.name}</div>` : '<div class="next-preview">All done! 🎉</div>'}
-    `;
-  }
-
-  // =============================================================================
-  // STEP TIMER CONTROLS
-  // =============================================================================
-
-  /**
-   * Start a timer for the current step
-   * - Displays countdown in real-time
-   * - Plays beep when complete
-   * - Auto-advances if enabled
-   */
-  function startStepTimer(seconds, stepId) {
-    if (currentTimer.intervalId) {
-      clearInterval(currentTimer.intervalId);
-    }
-
-    const display = document.querySelector(`.timer-display[data-step="${stepId}"]`);
-    if (!display) return;
-
-    currentTimer.remaining = seconds;
-    currentTimer.running = true;
-    currentTimer.totalSeconds = seconds;
-    display.classList.add('running');
-    display.textContent = formatTime(seconds);
-
-    // Update progress bar
-    const updateProgress = () => {
-      const progress = 100 - (currentTimer.remaining / currentTimer.totalSeconds) * 100;
-      display.style.setProperty('--timer-progress', `${progress}%`);
+  // Counts down to a fixed end time, so slowed-down background tabs stay accurate.
+  function startTimer(step) {
+    const isResuming = timer.step?.id === step.id && timer.remaining > 0;
+    const remaining = isResuming ? timer.remaining : step.data.seconds;
+    stopTicking();
+    timer = {
+      step,
+      remaining,
+      endsAt: Date.now() + remaining * 1000,
+      running: true,
+      hasSwitched: isResuming && timer.hasSwitched
     };
-
-    currentTimer.intervalId = setInterval(() => {
-      currentTimer.remaining -= 1;
-      updateProgress();
-
-      if (currentTimer.remaining <= 0) {
-        currentTimer.remaining = 0;
-        clearInterval(currentTimer.intervalId);
-        currentTimer.intervalId = null;
-        currentTimer.running = false;
-        display.classList.remove('running');
-        display.classList.add('finished');
-        display.style.setProperty('--timer-progress', '100%');
-        playBeep();
-
-        // Mark step as completed
-        markStepCompleted(stepId);
-
-        // Auto-advance if enabled
-        if (appState.autoAdvance) {
-          setTimeout(() => advanceToNextStep(), 1000);
-        }
-      }
-      display.textContent = formatTime(currentTimer.remaining);
-    }, 1000);
-
-    updateProgress();
+    tickId = setInterval(tick, TICK_MS);
+    requestWakeLock();
+    renderTimer();
+    announce(`${step.data.name}, ${Math.ceil(remaining)} seconds`);
   }
 
-  function pauseStepTimer() {
-    if (currentTimer.intervalId) {
-      clearInterval(currentTimer.intervalId);
-      currentTimer.intervalId = null;
+  function pauseTimer() {
+    if (!timer.running) return;
+    stopTicking();
+    timer = { ...timer, running: false, remaining: Math.max(0, (timer.endsAt - Date.now()) / 1000) };
+    releaseWakeLock();
+    renderTimer();
+  }
+
+  function resetTimer() {
+    stopTicking();
+    const previousStep = timer.step;
+    timer = IDLE_TIMER;
+    releaseWakeLock();
+    if (previousStep) renderStepTimer(previousStep);
+    document.title = PAGE_TITLE;
+  }
+
+  function stopTicking() {
+    clearInterval(tickId);
+    clearTimeout(advanceId);
+    tickId = null;
+    advanceId = null;
+  }
+
+  function tick() {
+    const remaining = (timer.endsAt - Date.now()) / 1000;
+    if (remaining <= 0) {
+      finishTimer();
+      return;
     }
-    currentTimer.running = false;
-    
-    // Remove running class from any displays
-    document.querySelectorAll('.timer-display.running').forEach(display => {
-      display.classList.remove('running');
+    const { step } = timer;
+    const shouldSwitch = step.data.perSide && !timer.hasSwitched && remaining <= step.data.seconds / 2;
+    timer = { ...timer, remaining, hasSwitched: timer.hasSwitched || shouldSwitch };
+    if (shouldSwitch) {
+      playBeep(BEEP_SWITCH_HZ);
+      announce('Switch sides');
+    }
+    renderTimer();
+  }
+
+  function finishTimer() {
+    const { step } = timer;
+    stopTicking();
+    timer = { ...timer, remaining: 0, running: false };
+    playBeep(BEEP_FINISH_HZ);
+    renderTimer();
+    announce(`${step.data.name} finished`);
+    completeStep(step.id);
+
+    const hasNextStep = appState.currentStep < currentSequence().length - 1;
+    if (appState.autoAdvance && hasNextStep) {
+      advanceId = setTimeout(() => {
+        goToStep(appState.currentStep + 1);
+        startTimer(currentSequence()[appState.currentStep]);
+      }, ADVANCE_DELAY_MS);
+      return;
+    }
+    releaseWakeLock();
+  }
+
+  function renderTimer() {
+    if (!timer.step) return;
+    renderStepTimer(timer.step);
+    document.title = timer.running
+      ? `${formatTime(timer.remaining)} ${timer.step.data.name}`
+      : PAGE_TITLE;
+  }
+
+  function renderStepTimer(step) {
+    const card = findCard(step.id);
+    if (!card) return;
+    const isActive = timer.step?.id === step.id;
+    const isRunning = isActive && timer.running;
+    const isFinished = isActive && !isRunning && timer.remaining === 0;
+    const remaining = isActive ? timer.remaining : step.data.seconds;
+
+    const display = card.querySelector('.timer-display');
+    display.textContent = formatTime(remaining);
+    display.style.setProperty('--timer-progress', 1 - remaining / step.data.seconds);
+    display.classList.toggle('running', isRunning);
+    display.classList.toggle('finished', isFinished);
+
+    const isPaused = isActive && !isRunning && !isFinished;
+    const label = isRunning ? '⏸️ Pause' : isPaused ? '▶️ Resume' : '▶️ Start';
+    const startBtn = card.querySelector('.start-btn');
+    if (startBtn.textContent !== label) startBtn.textContent = label;
+
+    const sideCue = card.querySelector('.side-cue');
+    if (sideCue) {
+      sideCue.textContent = isActive && timer.hasSwitched ? 'Second side' : 'First side';
+      sideCue.hidden = !isRunning && !isPaused;
+    }
+  }
+
+  // =============================================================================
+  // STEP NAVIGATION
+  // =============================================================================
+  function completeStep(stepId) {
+    const percentBefore = progressPercent();
+    updateState({ completedSteps: { ...appState.completedSteps, [stepId]: true } });
+    findCard(stepId)?.classList.add('completed');
+    renderProgress();
+    renderSummary();
+    celebrateIfMilestone(percentBefore);
+  }
+
+  function goToStep(stepIndex) {
+    const sequence = currentSequence();
+    if (!isIndexWithin(stepIndex, sequence.length)) return;
+    resetTimer();
+    updateState({ currentStep: stepIndex });
+    highlightCurrentStep(sequence[stepIndex].id);
+    renderSummary();
+  }
+
+  function highlightCurrentStep(stepId) {
+    const card = findCard(stepId);
+    document.querySelectorAll('.step-card.current').forEach(el => {
+      el.classList.remove('current');
+      el.removeAttribute('aria-current');
     });
+    card.classList.add('current');
+    card.setAttribute('aria-current', 'step');
+
+    // Move focus along with the workout, so Space never restarts an earlier step.
+    const focused = document.activeElement;
+    const focusedCard = focused?.closest('.step-card');
+    if (focusedCard && focusedCard !== card) {
+      const selector = focused.classList.contains('skip-btn') ? '.skip-btn' : '.start-btn';
+      card.querySelector(selector).focus({ preventScroll: true });
+    }
+    card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
   }
 
-  function skipCurrentStep() {
-    pauseStepTimer();
-    const sequence = buildWorkoutSequence(appState.selectedDay);
-    if (appState.currentStep < sequence.length) {
-      markStepCompleted(sequence[appState.currentStep].id);
-      advanceToNextStep();
+  function toggleStep(stepIndex) {
+    unlockAudio();
+    const step = currentSequence()[stepIndex];
+    if (timer.running && timer.step.id === step.id) {
+      pauseTimer();
+      return;
     }
+    if (stepIndex !== appState.currentStep) goToStep(stepIndex);
+    startTimer(step);
   }
 
-  function markStepCompleted(stepId) {
-    appState.completedSteps[stepId] = true;
-    const card = document.querySelector(`.step-card[data-step="${stepId}"]`);
-    if (card) {
-      card.classList.add('completed');
-    }
-    updateProgress();
-    saveState();
+  function skipStep(stepIndex) {
+    const sequence = currentSequence();
+    resetTimer();
+    completeStep(sequence[stepIndex].id);
+    goToStep(Math.min(stepIndex + 1, sequence.length - 1));
   }
 
-  function setCurrentStep(stepIndex) {
-    pauseStepTimer();
-    appState.currentStep = stepIndex;
-
-    // Update UI to show current step
-    document.querySelectorAll('.step-card').forEach(card => {
-      card.classList.remove('current');
-    });
-
-    const sequence = buildWorkoutSequence(appState.selectedDay);
-    if (stepIndex < sequence.length) {
-      const currentStepId = sequence[stepIndex].id;
-      const currentCard = document.querySelector(`.step-card[data-step="${currentStepId}"]`);
-      if (currentCard) {
-        currentCard.classList.add('current');
-        currentCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-
-    updateWorkoutSummary();
-    saveState();
-  }
-
-  function advanceToNextStep() {
-    const sequence = buildWorkoutSequence(appState.selectedDay);
-    if (appState.currentStep < sequence.length - 1) {
-      setCurrentStep(appState.currentStep + 1);
-    }
-  }
-
-  function goToPreviousStep() {
-    if (appState.currentStep > 0) {
-      setCurrentStep(appState.currentStep - 1);
-    }
+  function selectDay(dayIndex) {
+    updateState({ selectedDay: dayIndex, currentStep: 0 });
+    daySelect.value = String(dayIndex);
+    renderWorkout();
   }
 
   // =============================================================================
   // UI RENDERING
   // =============================================================================
+  function createElement(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
 
-  /**
-   * Renders the workout sequence for a given day
-   * - Creates step cards with timers
-   * - Highlights current step
-   * - Shows completed steps with checkmark
-   */
-  function renderWorkout(dayIndex) {
-    pauseStepTimer();
+  function createButton(className, text, describedBy, onClick) {
+    const button = createElement('button', className, text);
+    button.type = 'button';
+    button.setAttribute('aria-describedby', describedBy);
+    button.addEventListener('click', onClick);
+    return button;
+  }
 
-    const day = PLAN[dayIndex];
-    const sequence = buildWorkoutSequence(dayIndex);
+  function createStepDetails(step) {
+    const details = createElement('div', 'step-details');
+    if (step.data.cue) details.append(createElement('p', 'instructions-text', step.data.cue));
+    if (step.data.instructions) {
+      const list = createElement('ul', 'instructions-text');
+      list.append(...step.data.instructions.map(text => createElement('li', '', text)));
+      details.append(list);
+    }
+    if (step.data.link) {
+      const link = createElement('a', 'tutorial-link', 'How to do it (opens in new tab)');
+      link.href = step.data.link;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      details.append(link);
+    }
+    return details;
+  }
 
-    // Reset milestone tracking for new day
-    lastMilestone = 0;
+  function createStepControls(step, index, headingId) {
+    const controls = createElement('div', 'timer-section');
+    if (step.data.perSide) controls.append(createElement('span', 'side-cue'));
+    controls.append(
+      createElement('span', 'timer-display'),
+      createButton('start-btn', '', headingId, () => toggleStep(index)),
+      createButton('skip-btn', '⏭️ Skip', headingId, () => skipStep(index))
+    );
+    return controls;
+  }
 
-    document.getElementById('dayTitle').textContent = day.title;
-    const workoutList = document.getElementById('workoutList');
-    workoutList.innerHTML = '';
+  function createStepCard(step, index, stepCount) {
+    const card = createElement('li', `step-card ${step.type}`);
+    card.dataset.step = step.id;
+    card.classList.toggle('completed', Boolean(appState.completedSteps[step.id]));
+    if (index === appState.currentStep) {
+      card.classList.add('current');
+      card.setAttribute('aria-current', 'step');
+    }
 
-    updateWorkoutSummary();
-    
-    sequence.forEach((step, index) => {
-      const card = document.createElement('div');
-      card.className = `step-card ${step.type}`;
-      card.dataset.step = step.id;
-      
-      if (appState.completedSteps[step.id]) {
-        card.classList.add('completed');
-      }
-      
-      if (index === appState.currentStep) {
-        card.classList.add('current');
-      }
-      
-      const stepNumber = document.createElement('div');
-      stepNumber.className = 'step-number';
-      stepNumber.textContent = `Step ${index + 1} of ${sequence.length}`;
-      card.appendChild(stepNumber);
-      
-      const header = document.createElement('div');
-      header.className = 'step-header';
-      header.textContent = step.data.name;
-      card.appendChild(header);
-      
-      const type = document.createElement('div');
-      type.className = 'step-type';
-      type.textContent = step.data.type;
-      card.appendChild(type);
-      
-      const content = document.createElement('div');
-      content.className = 'step-content';
-      
-      // Left side content
-      const leftSide = document.createElement('div');
-      
-      if (step.type === 'exercise' && step.data.link) {
-        const links = document.createElement('div');
-        links.className = 'links';
-        const a = document.createElement('a');
-        a.href = step.data.link;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = 'How to do it (opens in new tab)';
-        links.appendChild(a);
-        leftSide.appendChild(links);
-      }
-      
-      if ((step.type === 'warmup' || step.type === 'cooldown') && step.data.instructions) {
-        const instructions = document.createElement('div');
-        instructions.className = 'instructions-text';
-        instructions.innerHTML = step.data.instructions.join('<br>');
-        leftSide.appendChild(instructions);
-      }
-      
-      // Right side timer
-      const timerSection = document.createElement('div');
-      timerSection.className = 'timer-section';
-      
-      const display = document.createElement('span');
-      display.className = 'timer-display';
-      display.dataset.step = step.id;
-      display.textContent = formatTime(step.data.seconds);
-      
-      const startBtn = document.createElement('button');
-      startBtn.className = 'primary';
-      startBtn.innerHTML = '▶️ Start';
-      startBtn.onclick = () => {
-        setCurrentStep(index);
-        if (currentTimer.running) {
-          pauseStepTimer();
-          startBtn.innerHTML = '▶️ Start';
-        } else {
-          startStepTimer(currentTimer.remaining || step.data.seconds, step.id);
-          startBtn.innerHTML = '⏸️ Pause';
-        }
-      };
+    const heading = createElement('h3', 'step-header', step.data.name);
+    heading.id = `${step.id}-name`;
+    const content = createElement('div', 'step-content');
+    content.append(createStepDetails(step), createStepControls(step, index, heading.id));
+    card.append(
+      createElement('div', 'step-number', `Step ${index + 1} of ${stepCount}`),
+      heading,
+      createElement('div', 'step-type', step.data.type),
+      content
+    );
+    return card;
+  }
 
-      const skipBtn = document.createElement('button');
-      skipBtn.className = 'skip';
-      skipBtn.innerHTML = '⏭️ Skip';
-      skipBtn.onclick = () => {
-        setCurrentStep(index);
-        skipCurrentStep();
-      };
-      
-      timerSection.appendChild(display);
-      timerSection.appendChild(startBtn);
-      timerSection.appendChild(skipBtn);
-      
-      content.appendChild(leftSide);
-      content.appendChild(timerSection);
-      card.appendChild(content);
-      
-      workoutList.appendChild(card);
-    });
-    
-    updateProgress();
+  function renderWorkout() {
+    resetTimer();
+    const sequence = currentSequence();
+    document.getElementById('dayTitle').textContent = PLAN[appState.selectedDay].title;
+    document.getElementById('workoutList').replaceChildren(
+      ...sequence.map((step, index) => createStepCard(step, index, sequence.length))
+    );
+    sequence.forEach(renderStepTimer);
+    renderSummary();
+    renderProgress();
+  }
+
+  function renderMuteButton() {
+    document.getElementById('muteIcon').textContent = appState.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-pressed', String(appState.muted));
   }
 
   // =============================================================================
   // INITIALIZATION & EVENT LISTENERS
   // =============================================================================
-  loadState();
-
   const daySelect = document.getElementById('daySelect');
   const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
   const muteBtn = document.getElementById('muteBtn');
-  const muteIcon = document.getElementById('muteIcon');
 
-  daySelect.value = appState.selectedDay.toString();
+  loadState();
+  daySelect.value = String(appState.selectedDay);
   autoAdvanceToggle.checked = appState.autoAdvance;
+  renderMuteButton();
+  renderWorkout();
 
-  // Initialize mute button state
-  function updateMuteButton() {
-    muteIcon.textContent = appState.muted ? '🔇' : '🔊';
-    muteBtn.classList.toggle('muted', appState.muted);
-  }
-  updateMuteButton();
+  daySelect.addEventListener('change', () => selectDay(Number(daySelect.value)));
 
-  renderWorkout(appState.selectedDay);
-
-  // Event listeners
-  daySelect.addEventListener('change', () => {
-    const idx = parseInt(daySelect.value, 10) || 0;
-    appState.selectedDay = idx;
-    appState.currentStep = 0;
-    lastMilestone = 0; // Reset milestone tracking
-    saveState();
-    renderWorkout(idx);
-  });
-  
   autoAdvanceToggle.addEventListener('change', () => {
-    appState.autoAdvance = autoAdvanceToggle.checked;
-    saveState();
+    updateState({ autoAdvance: autoAdvanceToggle.checked });
   });
 
   muteBtn.addEventListener('click', () => {
-    appState.muted = !appState.muted;
-    updateMuteButton();
-    saveState();
+    updateState({ muted: !appState.muted });
+    renderMuteButton();
   });
 
   document.getElementById('resetProgressBtn').addEventListener('click', () => {
-    if (confirm('Reset all progress for this day?')) {
-      const sequence = buildWorkoutSequence(appState.selectedDay);
-      sequence.forEach(step => {
-        delete appState.completedSteps[step.id];
-      });
-      appState.currentStep = 0;
-      lastMilestone = 0; // Reset milestone tracking
-      saveState();
-      renderWorkout(appState.selectedDay);
-    }
+    if (!confirm('Reset all progress for this day?')) return;
+    const dayPrefix = `day${appState.selectedDay}-`;
+    const otherDays = Object.entries(appState.completedSteps).filter(([id]) => !id.startsWith(dayPrefix));
+    updateState({ completedSteps: Object.fromEntries(otherDays), currentStep: 0 });
+    renderWorkout();
   });
 
-  // Keyboard shortcuts
+  // The browser drops the wake lock whenever the tab is hidden, so ask again on return.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && timer.running) requestWakeLock();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT') return;
-    
-    switch(e.key) {
-      case ' ':
-        e.preventDefault();
-        const sequence = buildWorkoutSequence(appState.selectedDay);
-        if (appState.currentStep < sequence.length) {
-          const currentStepId = sequence[appState.currentStep].id;
-          const startBtn = document.querySelector(`.step-card[data-step="${currentStepId}"] button.primary`);
-          if (startBtn) startBtn.click();
-        }
-        break;
-        
-      case 'n':
-      case 'N':
-        advanceToNextStep();
-        break;
-        
-      case 'p':
-      case 'P':
-        goToPreviousStep();
-        break;
-        
-      case '1':
-      case '2':
-      case '3':
-      case '4':
-      case '5':
-        const day = parseInt(e.key) - 1;
-        daySelect.value = day.toString();
-        appState.selectedDay = day;
-        appState.currentStep = 0;
-        saveState();
-        renderWorkout(day);
-        break;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.target.closest('select')) return;
+
+    const key = e.key.toLowerCase();
+    if (key === ' ') {
+      // Let Space press the focused button or checkbox as usual.
+      if (e.target.closest('button, input')) return;
+      e.preventDefault();
+      toggleStep(appState.currentStep);
+    } else if (key === 'n') {
+      goToStep(appState.currentStep + 1);
+    } else if (key === 'p') {
+      goToStep(appState.currentStep - 1);
+    } else if (/^[1-5]$/.test(key)) {
+      selectDay(Number(key) - 1);
     }
   });
 </script>

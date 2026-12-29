@@ -11,10 +11,11 @@ A free, ad-free, single-file web application for guided office workouts. Perfect
 - **5 Different Daily Routines**: Comprehensive workouts targeting core, glutes, upper body, legs, and cardio
 - **Built-in Timers**: Automatic countdown timers with audio notifications when each exercise is complete
 - **Progress Tracking**: Your progress is automatically saved in your browser (localStorage)
-- **Auto-Advance**: Option to automatically move to the next exercise when timer completes
+- **Hands-Free Mode**: Each timer starts the next step by itself (can be turned off)
+- **Screen Stays On**: The display stays awake while a timer runs, in browsers that support it
 - **Keyboard Shortcuts**: Navigate quickly with Space, N, P, and number keys
 - **Proper Warmup & Cooldown**: Every workout includes 2-minute warmup and cooldown routines
-- **Exercise Tutorials**: Links to professional exercise demonstrations from ACE Fitness, NHS Live Well, and Mayo Clinic
+- **Exercise Tutorials**: Links to professional exercise demonstrations from ACE Fitness and Mayo Clinic
 - **No Installation Required**: Just open the HTML file in any modern browser
 - **Works Offline**: Single-file design means it works without internet (except for external tutorial links)
 - **Privacy-First**: No tracking, no analytics, no data collection. Everything stays in your browser.
@@ -45,13 +46,13 @@ python -m http.server 8000
 1. **Select a Day**: Choose from Day 1-5 using the dropdown or press keys 1-5
 2. **Start the Workout**: Click "Start" on the warmup or press Space
 3. **Follow Along**: Complete each exercise for the timer duration
-4. **Auto-Advance**: Enable the toggle to automatically move to the next step
+4. **Go Hands-Free**: Leave the toggle on and the next step starts automatically
 5. **Track Progress**: Your completed steps are saved automatically
 6. **Reset When Ready**: Use "Reset Progress" to start fresh
 
 ### Keyboard Shortcuts
 
-- **Space**: Start/pause the current step timer
+- **Space**: Start, pause or resume the current step timer
 - **N**: Move to next step
 - **P**: Move to previous step
 - **1-5**: Switch between Day 1-5
@@ -93,7 +94,7 @@ Each workout includes:
 - 2-minute warmup
 - 30-second rest periods between exercises
 - 2-minute cooldown & stretch
-- **Total time: 15-30 minutes**
+- **Total time: 8–10 minutes**
 
 ## Technical Details
 
@@ -144,7 +145,7 @@ See [LICENSE](LICENSE) for full details.
 ## Credits
 
 - **Created by**: [573dave](https://github.com/573dave)
-- **Exercise tutorials from**: ACE Fitness, NHS Live Well, Mayo Clinic
+- **Exercise tutorials from**: ACE Fitness, Mayo Clinic
 - **Inspired by**: The need for simple, accessible office fitness solutions
 
 ## Support
